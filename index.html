@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Văn Công - Portfolio</title>
+    
+    <!-- Google Fonts cao cấp cho phong cách Editorial/Agency -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+
+    <!-- File CSS do Node.js/Tailwind biên dịch -->
+    <link href="./public/output.css" rel="stylesheet">
+
+    <style>
+        /* Sử dụng font 'Inter' cho chữ thường và 'Playfair Display' cho tiêu đề */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-[#FCF9F5] text-[#1C1C24] antialiased selection:bg-amber-900/10 selection:text-amber-900">
+    
+    <!-- Các vùng chứa phân đoạn hiển thị -->
+    <div id="navbar"></div>
+    <main>
+        <div id="hero"></div>
+        <div id="about"></div>
+        <div id="expertise"></div>
+        <div id="projects"></div>
+        <div id="experience"></div>
+        <div id="skills"></div>
+        <div id="products-showcase"></div>
+
+    </main>
+    <div id="footer"></div>
+
+    <!-- Script nạp component động chống dính cache -->
+    <script>
+        const loadSection = (id, path) => {
+            fetch(path, { cache: "no-store" })
+                .then(res => {
+                    if(!res.ok) throw new Error(`Không thể tải ${path}`);
+                    return res.text();
+                })
+                .then(data => document.getElementById(id).innerHTML = data)
+                .catch(err => console.error(err));
+        };
+
+        // Kích hoạt nạp đồng bộ hệ thống 7 phần
+        loadSection('navbar', 'src/components/Navbar.html');
+        loadSection('hero', 'src/sections/Hero.html');
+        loadSection('about', 'src/sections/About.html');
+        loadSection('expertise', 'src/sections/Expertise.html');
+        loadSection('projects', 'src/sections/Projects.html');
+        loadSection('experience', 'src/sections/Experience.html');
+        loadSection('skills', 'src/sections/Skills.html');
+        loadSection('products-showcase', 'src/sections/ProductsShowcase.html');
+        loadSection('footer', 'src/components/Footer.html');
+    </script>
+</body>
+</html>
